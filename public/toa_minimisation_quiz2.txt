@@ -1,0 +1,63 @@
+#title: Theory of Automata Quiz 2: DFA Minimisation
+#time: 15
+#marks: 0.5
+
+1. Two states p and q of a DFA are equivalent (indistinguishable) when:
+A) They have the same next state on every symbol
+B) For every string w, δ*(p, w) and δ*(q, w) are both accepting or both non-accepting*
+C) Both p and q are accepting states
+D) p can be reached from q and q can be reached from p
+
+2. When does partition refinement stop?
+A) When a round produces the same partition as the round before it*
+B) When every group contains exactly one state
+C) After exactly two rounds
+D) When the start state is in a group of its own
+
+3. In the table-filling method, an unmarked pair (p, q) is marked in a later round when:
+A) p and q are both accepting states
+B) δ(p, a) = δ(q, a) for some symbol a
+C) p and q are both reachable from the start state
+D) For some symbol a, the pair (δ(p, a), δ(q, a)) is already marked*
+
+4. DFA M over {0, 1}, start A, accepting {D, F}: A: 0→C, 1→B; B: 0→C, 1→D; C: 0→E, 1→A; D: 0→C, 1→F; E: 0→C, 1→A; F: 0→C, 1→D. Starting from P₀ = {A, B, C, E}, {D, F}, what is P₁ after the first round of refinement?
+A) {A, B}, {C, E}, {D, F}
+B) {A, B, C, E}, {D, F}
+C) {A, C, E}, {B}, {D, F}*
+D) {A}, {B}, {C, E}, {D, F}
+
+5. DFA M over {0, 1}, start A, accepting {D, F}: A: 0→C, 1→B; B: 0→C, 1→D; C: 0→E, 1→A; D: 0→C, 1→F; E: 0→C, 1→A; F: 0→C, 1→D. What is the final partition, when refinement stops?
+A) {A}, {B}, {C, E}, {D, F}*
+B) {A, C, E}, {B}, {D, F}
+C) {A}, {B}, {C}, {D}, {E}, {F}
+D) {A, B}, {C, E}, {D, F}
+
+6. DFA M over {0, 1}, start A, accepting {D, F}: A: 0→C, 1→B; B: 0→C, 1→D; C: 0→E, 1→A; D: 0→C, 1→F; E: 0→C, 1→A; F: 0→C, 1→D. How many states does the minimal DFA equivalent to M have?
+A) 3
+B) 5
+C) 2
+D) 4*
+
+7. DFA M over {0, 1}, start A, accepting {D, F}: A: 0→C, 1→B; B: 0→C, 1→D; C: 0→E, 1→A; D: 0→C, 1→F; E: 0→C, 1→A; F: 0→C, 1→D. What is the shortest string that distinguishes state A from state C?
+A) ε
+B) 0
+C) 11*
+D) 1
+
+8. DFA N over {a, b}, start p, accepting {r}: p: a→s, b→t; q: a→t, b→r; r: a→t, b→q; s: a→t, b→t; t: a→t, b→r. Using table-filling, how many pairs are marked in round 0?
+A) 1
+B) 4*
+C) 6
+D) 10
+
+9. DFA N over {a, b}, start p, accepting {r}: p: a→s, b→t; q: a→t, b→r; r: a→t, b→q; s: a→t, b→t; t: a→t, b→r. Using table-filling, which pair is marked in round 2 (and not earlier)?
+A) (p, q)
+B) (r, t)
+C) (p, s)*
+D) (q, t)
+
+10. DFA N over {a, b}, start p, accepting {r}: p: a→s, b→t; q: a→t, b→r; r: a→t, b→q; s: a→t, b→t; t: a→t, b→r. Using table-filling, which pair is never marked, so the two states can be merged?
+A) (q, t)*
+B) (p, s)
+C) (p, t)
+D) (q, r)
