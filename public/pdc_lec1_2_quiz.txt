@@ -1,0 +1,63 @@
+#title: Parallel and Distributed Computing Quiz: Lectures 1–2
+#time: 15
+#marks: 0.5
+
+1. A modern multicore laptop runs a different program on each core, and each core works on its own data. In Flynn’s taxonomy this machine is:
+A) SISD
+B) SIMD
+C) MISD
+D) MIMD*
+
+2. Two vectors of 2,048 floats each are added on a CPU with AVX-512 (16 lanes). If each vector add instruction takes one step, how many add steps are needed?
+A) 2,048
+B) 256
+C) 128*
+D) 16
+
+3. 64 numbers are summed by tree (parallel) reduction, with enough processors to add all pairs at the same time. How many steps are needed?
+A) 6*
+B) 32
+C) 63
+D) 8
+
+4. Several students edit the same shared spreadsheet at the same time, and none of them notices that others are using it. Which type of distribution transparency is this?
+A) Location
+B) Concurrency*
+C) Migration
+D) Replication
+
+5. Why did processor makers switch to multicore chips from the mid-2000s onwards?
+A) Moore’s law stopped, so no more transistors could be added
+B) Dennard scaling ended: higher clock speeds produced more heat than a chip could shed (the power wall)*
+C) Single-core chips could not run operating systems
+D) Multicore chips need no synchronisation between cores
+
+6. How many processes exist in total, including the original one, after this loop runs? for (int i = 0; i < 4; i++) fork();
+A) 4
+B) 8
+C) 15
+D) 16*
+
+7. Round Robin with time quantum 2: P1 (burst 4), P2 (burst 3) and P3 (burst 2) all arrive at time 0, in that order. What is the average waiting time?
+A) 4.00
+B) 7.67
+C) 4.67*
+D) 3.00
+
+8. Which of the following is private to each thread, rather than shared by all threads of a process?
+A) Its stack*
+B) The heap
+C) Global data
+D) Open files
+
+9. Using the MESI protocol, cores 0 and 1 both hold variable X in the Shared (S) state. Core 0 then writes X. What are the new states?
+A) Core 0: Exclusive (E), core 1: Shared (S)
+B) Core 0: Shared (S), core 1: Invalid (I)
+C) Core 0: Modified (M), core 1: Invalid (I)*
+D) Core 0: Modified (M), core 1: Shared (S)
+
+10. A program takes 0.40 s on 1 thread and 0.16 s on 4 threads on a 4-core laptop. What is its parallel efficiency (speed-up / p)?
+A) 40%
+B) 62.5%*
+C) 25%
+D) 2.5%
