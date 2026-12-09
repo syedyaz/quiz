@@ -1,0 +1,63 @@
+#title: Theory of Automata Quiz 2: NFAs, ε-NFAs, Regular Expressions and the Pumping Lemma
+#time: 15
+#marks: 0.5
+
+1. NFA M over {0, 1}, start q0, accepting {q2}: δ(q0, 0) = {q0}, δ(q0, 1) = {q0, q1}, δ(q1, 0) = {q2}, δ(q1, 1) = {q2}; q2 has no moves. Tracing by sets of states, what is δ*(q0, 0110)?
+A) {q0, q1, q2}
+B) {q0, q2}*
+C) {q0, q1}
+D) {q2}
+
+2. NFA N over {a, b}, start q0, accepting {q2}: δ(q0, a) = {q0, q1}, δ(q1, b) = {q1, q2}, δ(q2, a) = {q0}; all other entries are Ø. Using the lazy subset construction, how many DFA states are produced (count Ø as a state if it appears)?
+A) 3
+B) 5
+C) 4*
+D) 8
+
+3. Over Σ = {a, b}, an NFA for "the 4th symbol from the end is a" needs only 5 states. How many states does the minimal equivalent DFA need?
+A) 5
+B) 8
+C) 20
+D) 16*
+
+4. ε-NFA over {a, b}, start q0, accepting {q4}. ε-moves: q0 →ε q1, q1 →ε q2, q3 →ε q4, q4 →ε q1. Symbol moves: q2 →a q3, q0 →b q4. What is the ε-closure E(q3)?
+A) {q1, q2, q3, q4}*
+B) {q3, q4}
+C) {q3}
+D) {q0, q1, q2, q3, q4}
+
+5. ε-NFA over {a, b}, start q0, accepting {q4}. ε-moves: q0 →ε q1, q1 →ε q2, q3 →ε q4, q4 →ε q1. Symbol moves: q2 →a q3, q0 →b q4. During ε-elimination, what is δ′(q0, b) = E(δ(E(q0), b))?
+A) {q4}
+B) {q3, q4}
+C) {q0, q1, q2, q4}
+D) {q1, q2, q4}*
+
+6. The regular expression b*(ab*ab*)* describes the set of strings over {a, b} that:
+A) contain the substring aa
+B) have even length
+C) have an even number of a's*
+D) start with b and end with a
+
+7. Which string is NOT in L((ab + b)*a*)?
+A) abba
+B) bbaa
+C) aab*
+D) abab
+
+8. Using Thompson's construction exactly as in the lecture (basis machines have 2 states, union and star each add 2 states, concatenation adds none), how many states does N(a* + bb) have?
+A) 8
+B) 10*
+C) 12
+D) 6
+
+9. To prove L = {aⁿbⁿ : n ≥ 0} is not regular, we choose w = aᵐbᵐ. Since |xy| ≤ m and |y| ≥ 1, y = aᵏ for some k ≥ 1. What does pumping with i = 2 give?
+A) aᵐ⁺ᵏbᵐ, which is not in L*
+B) aᵐbᵐ⁺ᵏ, which is not in L
+C) aᵐ⁺ᵏbᵐ⁺ᵏ, which is in L
+D) aᵐ⁻ᵏbᵐ, which is in L
+
+10. Which of the following languages over {a, b} is regular?
+A) {aⁿbⁿ : n ≥ 0}
+B) {ww : w ∈ {a, b}*}
+C) {w : (number of a's − number of b's) is divisible by 3}*
+D) {w : w has equally many a's and b's}
