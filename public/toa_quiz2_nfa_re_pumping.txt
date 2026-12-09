@@ -1,63 +1,63 @@
-#title: Theory of Automata Quiz 2: NFAs, ε-NFAs, Regular Expressions and the Pumping Lemma
+#title: Theory of Automata Quiz 2: Mealy/Moore, ε-NFA, Regular Expressions, Pumping Lemma and Grammars
 #time: 15
 #marks: 0.5
 
-1. NFA M over {0, 1}, start q0, accepting {q2}: δ(q0, 0) = {q0}, δ(q0, 1) = {q0, q1}, δ(q1, 0) = {q2}, δ(q1, 1) = {q2}; q2 has no moves. Tracing by sets of states, what is δ*(q0, 0110)?
-A) {q0, q1, q2}
-B) {q0, q2}*
-C) {q0, q1}
-D) {q2}
+1. A Moore machine and a Mealy machine each read the same input string of length 6. How many output symbols does each produce?
+A) Moore 6, Mealy 6
+B) Moore 6, Mealy 7
+C) Moore 7, Mealy 6*
+D) Moore 7, Mealy 7
 
-2. NFA N over {a, b}, start q0, accepting {q2}: δ(q0, a) = {q0, q1}, δ(q1, b) = {q1, q2}, δ(q2, a) = {q0}; all other entries are Ø. Using the lazy subset construction, how many DFA states are produced (count Ø as a state if it appears)?
-A) 3
-B) 5
-C) 4*
-D) 8
+2. Mealy machine over input {0, 1} and output {x, y}: q0: 0 → q1 / x, 1 → q0 / y; q1: 0 → q1 / y, 1 → q0 / x. When it is converted to an equivalent Moore machine (splitting each state by the outputs on its incoming arrows), how many states does the Moore machine have?
+A) 2
+B) 3
+C) 5
+D) 4*
 
-3. Over Σ = {a, b}, an NFA for "the 4th symbol from the end is a" needs only 5 states. How many states does the minimal equivalent DFA need?
-A) 5
-B) 8
-C) 20
-D) 16*
-
-4. ε-NFA over {a, b}, start q0, accepting {q4}. ε-moves: q0 →ε q1, q1 →ε q2, q3 →ε q4, q4 →ε q1. Symbol moves: q2 →a q3, q0 →b q4. What is the ε-closure E(q3)?
-A) {q1, q2, q3, q4}*
-B) {q3, q4}
-C) {q3}
-D) {q0, q1, q2, q3, q4}
-
-5. ε-NFA over {a, b}, start q0, accepting {q4}. ε-moves: q0 →ε q1, q1 →ε q2, q3 →ε q4, q4 →ε q1. Symbol moves: q2 →a q3, q0 →b q4. During ε-elimination, what is δ′(q0, b) = E(δ(E(q0), b))?
+3. ε-NFA over {a, b}, start q0, accepting {q4}. ε-moves: q0 →ε q1, q1 →ε q2, q3 →ε q4, q4 →ε q1. Symbol moves: q2 →a q3, q0 →b q4. When converting it to an NFA without ε-moves, what is δ′(q0, b) = E(δ(E(q0), b))?
 A) {q4}
 B) {q3, q4}
 C) {q0, q1, q2, q4}
 D) {q1, q2, q4}*
 
-6. The regular expression b*(ab*ab*)* describes the set of strings over {a, b} that:
+4. Which of these identities of regular expressions holds for all regular expressions R and S?
+A) Ø∗ and Ø are equal
+B) R + R and RR are equal
+C) R∗R∗ and R∗ are equal*
+D) (R + S)∗ and R∗ + S∗ are equal
+
+5. DFA M over {a, b}, start q0, accepting {q1}: q0: a → q0, b → q1; q1: a → q0, b → q1. Writing q0 = ε + q0a + q1a and q1 = q0b + q1b and solving with Arden's theorem (R = Q + RP gives R = QP∗), which regular expression is obtained for q1, i.e. for L(M)?
+A) (a + bb∗a)∗bb∗*
+B) (a + b)∗a
+C) a∗bb∗
+D) (a + bb∗)∗a
+
+6. The regular expression b∗(ab∗ab∗)∗ describes the set of strings over {a, b} that:
 A) contain the substring aa
 B) have even length
 C) have an even number of a's*
 D) start with b and end with a
 
-7. Which string is NOT in L((ab + b)*a*)?
-A) abba
-B) bbaa
-C) aab*
-D) abab
-
-8. Using Thompson's construction exactly as in the lecture (basis machines have 2 states, union and star each add 2 states, concatenation adds none), how many states does N(a* + bb) have?
+7. Using Thompson's construction for converting a regular expression to an ε-NFA (basis machines have 2 states, union and star each add 2 states, concatenation adds none), how many states does N(a∗ + bb) have?
 A) 8
 B) 10*
 C) 12
 D) 6
 
-9. To prove L = {aⁿbⁿ : n ≥ 0} is not regular, we choose w = aᵐbᵐ. Since |xy| ≤ m and |y| ≥ 1, y = aᵏ for some k ≥ 1. What does pumping with i = 2 give?
-A) aᵐ⁺ᵏbᵐ, which is not in L*
-B) aᵐbᵐ⁺ᵏ, which is not in L
-C) aᵐ⁺ᵏbᵐ⁺ᵏ, which is in L
-D) aᵐ⁻ᵏbᵐ, which is in L
+8. To test whether two DFAs M1 and M2 are equivalent, we explore the pairs of states (p, q) reachable from (start of M1, start of M2) by reading the same symbols in both machines. M1 and M2 are equivalent exactly when:
+A) M1 and M2 have the same number of states
+B) every reachable pair has p and q both accepting
+C) no reachable pair has one state accepting and the other non-accepting*
+D) some reachable pair has p and q both accepting
 
-10. Which of the following languages over {a, b} is regular?
-A) {aⁿbⁿ : n ≥ 0}
-B) {ww : w ∈ {a, b}*}
-C) {w : (number of a's − number of b's) is divisible by 3}*
-D) {w : w has equally many a's and b's}
+9. The grammar S → aSb | ε generates L = {aⁿbⁿ : n ≥ 0}. Which statement is correct?
+A) L is regular, because S → aSb has only one variable on the right
+B) L is context-free but not regular; pumping aᵐbᵐ with y = aᵏ gives aᵐ⁺ᵏbᵐ ∉ L*
+C) L is not context-free, because it needs counting
+D) L is regular, because every context-free language is regular
+
+10. Regular grammar: S → aS | bA, A → aA | b. Which string can be derived from S?
+A) abab*
+B) abba
+C) bbb
+D) aab
