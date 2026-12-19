@@ -1,0 +1,63 @@
+#title: CSC 442 · Parallel and Distributed Computing Quiz
+#time: 15
+#marks: 0.5
+
+1. A parent creates a pipe with pipe(fd), then calls fork(). The child only reads. Why must the child close fd[1] before reading?
+A) To turn the pipe into a two-way channel
+B) Otherwise read() never returns 0 (EOF), so the child can block forever*
+C) Because fd[1] is the read end of the pipe
+D) To stop the child from receiving SIGPIPE
+
+2. Process A sends a 100 MB array to process B through a pipe. Memory copies run at about 5 GB/s. Ignoring system-call overhead, roughly how long does the copying take?
+A) 20 ms
+B) 0 ms, because the kernel shares the pages
+C) 80 ms
+D) 40 ms*
+
+3. Which sequence of POSIX calls correctly creates, uses and removes a shared-memory object?
+A) shm_open → ftruncate → mmap → munmap → shm_unlink*
+B) shm_open → mmap → ftruncate → munmap → shm_unlink
+C) ftruncate → shm_open → mmap → shm_unlink → munmap
+D) shm_open → mmap → shm_unlink → ftruncate → munmap
+
+4. The numbers 1 to 1,000,000 are tested for primality on 4 workers, and larger numbers take longer to test. Which data distribution gives the best load balance?
+A) Block: each worker gets 250,000 contiguous numbers
+B) Give all the numbers to the master and none to the workers
+C) Cyclic: number i goes to worker i mod 4*
+D) Block, with the largest block given to worker W3
+
+5. A master sends 8 MB to one worker over 1 Gbit/s Ethernet with 0.5 ms latency. Using T_comm = latency + bytes / bandwidth, what is T_comm?
+A) 8.5 ms
+B) 16 ms
+C) 64.5 ms*
+D) 512.5 ms
+
+6. Eight numbers are summed with the EREW tree method using 4 processors in 3 steps. The best sequential algorithm needs 7 additions. What is the efficiency?
+A) About 0.29
+B) About 0.58*
+C) About 0.88
+D) 1.0
+
+7. An algorithm has work W = 4,096 and depth D = 12. By Brent’s theorem, what is the upper bound on its running time with p = 256 processors?
+A) 28 steps*
+B) 16 steps
+C) 48 steps
+D) 3,072 steps
+
+8. Which statement about computing the logical OR of n bits is correct? (log means log2)
+A) On a CREW PRAM it takes O(1), because every processor can read the same cell
+B) It needs the priority write rule, because the writers write different values
+C) On an EREW PRAM it takes O(1) with n processors
+D) On a common-ERCW PRAM it takes O(1) with n processors and is cost-optimal*
+
+9. In sorting by counting ranks, n² processors P(i, j) each write 1 into R[i] when A[j] < A[i], and R[i] must end up holding the rank of A[i]. Which CRCW write rule does this require?
+A) Common
+B) Arbitrary
+C) Priority
+D) Combining (sum)*
+
+10. Which CREW matrix-multiplication design (C = A × B, n × n) corresponds to an OpenMP parallel for over i and j, or a CUDA kernel with one thread per output element?
+A) n³ processors with tree sums: time O(log n), not cost-optimal
+B) n² processors, one per C[i][j]: time O(n), cost-optimal*
+C) n processors, one per row of C: time O(n²), cost-optimal
+D) 1 processor running the triple loop: time O(n³)
